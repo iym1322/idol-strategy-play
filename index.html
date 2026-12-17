@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf2f7" />
+  <title>アイドル事務所ストラテジー</title>
+  <!-- スマホ版（PWA）：ホーム画面に置いたとき、アプリのように全画面で開く -->
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="アイドル事務所" />
+  <script type="module" crossorigin src="./assets/index-ggA2bloZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DAC6l1XT.css">
+<link rel="manifest" href="./manifest.webmanifest"></head>
+<body>
+<!-- 盤面は画面いっぱい。情報はその上に浮かぶカードに出す -->
+<div id="board"></div>
+
+<!-- 上の帯：ターンと資源 -->
+<header id="hud">
+  <div class="turn" title="ターン"><small>TURN</small><b id="hTurn">1</b><small id="hTurnMax"></small></div>
+  <div class="stats">
+    <div class="stat funds" title="資金（カッコ内は1ターンの増減）"><i>💰</i><b id="hFunds">0</b><small id="hIncome"></small></div>
+    <div class="stat tech" title="技術力（1ターン）と研究中の項目"><i>🔬</i><b id="hTech">0</b><small id="hTechR"></small></div>
+    <div class="stat plan" title="企画力（1ターン）と研究中の項目"><i>💡</i><b id="hPlan">0</b><small id="hPlanR"></small></div>
+    <div class="stat cred" title="信用"><i>🤝</i><b id="hCred">0</b><small id="hCredI"></small></div>
+    <div class="stat bases" title="拠点の数と上限"><i>🏢</i><b id="hBases">1</b><small id="hCap"></small></div>
+    <div class="stat cele" title="周年祭"><i>🎉</i><small id="hCele"></small></div>
+    <div class="stat fans" title="ファンとアイドルの人数"><i>💗</i><b id="hFans">0</b><small id="hIdols"></small></div>
+  </div>
+  <button id="btnMenu" class="icon" title="メニュー" aria-label="メニュー">☰</button>
+</header>
+
+<!-- 大きな画面を開くボタン（パソコンは左上、スマホは下のタブ） -->
+<nav id="menu">
+  <button data-act="openIdol"><i>🎤</i><span>アイドル</span></button>
+  <button data-act="openTree"><i>🔬</i><span>ツリー</span></button>
+  <button data-act="openMgmt"><i>🏛</i><span>経営</span></button>
+  <button data-act="openDiplo"><i>🤝</i><span>外交</span></button>
+  <button data-act="openVictory"><i>🏆</i><span>勝利</span></button>
+  <button data-act="openRules"><i>📖</i><span>ルール</span></button>
+</nav>
+
+<!-- そのほかの操作（☰で開く） -->
+<div id="sysmenu" hidden>
+  <button data-act="toggleYields" id="btnYields">産出表示</button>
+  <button data-act="openRules">ルール</button>
+  <button data-act="legend">凡例</button>
+  <button data-act="save">セーブ</button>
+  <button data-act="load">ロード</button>
+  <button data-act="new">新しいゲーム</button>
+  <button data-act="options">オプション</button>
+  <button data-act="toTitle">タイトルへ</button>
+  <button data-act="test">ルール検証</button>
+</div>
+
+<!-- 知らせ（選ぶ必要があるもの・外交の提案など） -->
+<div id="notices"></div>
+
+<!-- 選んだマス・コマの情報、会社の様子、ログ -->
+<aside id="panel">
+  <div class="tabs" id="panelTabs">
+    <button data-act="panelTab" data-t="sel">選択中</button>
+    <button data-act="panelTab" data-t="co">会社</button>
+    <button data-act="panelTab" data-t="log">ログ</button>
+    <button class="fold" id="btnFold" aria-label="たたむ">▾</button>
+  </div>
+  <div class="body" id="panelBody"></div>
+</aside>
+
+<!-- ターン終了（やることが残っているときは、その内容に変わる） -->
+<div id="endWrap">
+  <div id="endHint"></div>
+  <button data-act="endturn" id="btnEnd"><span id="endLabel">ターン終了</span></button>
+</div>
+
+<div id="legend" hidden></div>
+<div id="modal"><div class="box" id="modalBox"></div></div>
+<div id="toast"></div>
+</body>
+</html>
