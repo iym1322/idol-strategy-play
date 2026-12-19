@@ -12,8 +12,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="アイドル事務所" />
-  <script type="module" crossorigin src="./assets/index-ggA2bloZ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DAC6l1XT.css">
+  <script type="module" crossorigin src="./assets/index-iF5bD2pw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BrOTugE2.css">
 <link rel="manifest" href="./manifest.webmanifest"></head>
 <body>
 <!-- 盤面は画面いっぱい。情報はその上に浮かぶカードに出す -->
@@ -66,10 +66,21 @@
     <button data-act="panelTab" data-t="sel">選択中</button>
     <button data-act="panelTab" data-t="co">会社</button>
     <button data-act="panelTab" data-t="log">ログ</button>
-    <button class="fold" id="btnFold" aria-label="たたむ">▾</button>
+    <button class="fold" id="btnFold" aria-label="たたむ"><span>▾</span></button>
   </div>
   <div class="body" id="panelBody"></div>
 </aside>
+
+<!-- パネルを開くボタン（パネルを閉じているあいだだけ出る）2026-12-19 -->
+<div id="paneBtns">
+  <button data-act="panelTab" data-t="sel">詳細</button>
+  <button data-act="panelTab" data-t="co">会社</button>
+  <button data-act="panelTab" data-t="log">ログ</button>
+</div>
+<!-- 選んでいるものの名前と、いまの様子（パソコン） -->
+<div id="selbar"></div>
+<!-- 拡大・縮小 -->
+<div id="zoomBtns"><button data-zoom="-1" aria-label="縮小">−</button><button data-zoom="1" aria-label="拡大">＋</button></div>
 
 <!-- ターン終了（やることが残っているときは、その内容に変わる） -->
 <div id="endWrap">
