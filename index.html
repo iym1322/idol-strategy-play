@@ -12,8 +12,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="アイドル事務所" />
-  <script type="module" crossorigin src="./assets/index-CVC5MV_y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C4iawtv-.css">
+  <script type="module" crossorigin src="./assets/index-SeM22MU3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BxqxNiMQ.css">
 <link rel="manifest" href="./manifest.webmanifest"></head>
 <body>
 <!-- 盤面は画面いっぱい。情報はその上に浮かぶカードに出す -->
@@ -27,7 +27,7 @@
     <div class="stat tech" title="技術力（1ターン）と研究中の項目"><i>🔬</i><b id="hTech">0</b><small id="hTechR"></small></div>
     <div class="stat plan" title="企画力（1ターン）と研究中の項目"><i>💡</i><b id="hPlan">0</b><small id="hPlanR"></small></div>
     <div class="stat cred" title="信用"><i>🤝</i><b id="hCred">0</b><small id="hCredI"></small></div>
-    <div class="stat bases" title="拠点の数と上限"><i>🏢</i><b id="hBases">1</b><small id="hCap"></small></div>
+    <div class="stat bases" title="拠点の数と上限（押すと本社へ）" data-act="goHQ"><i>🏢</i><b id="hBases">1</b><small id="hCap"></small></div>
     <div class="stat cele" title="周年祭"><i>🎉</i><small id="hCele"></small></div>
     <div class="stat fans" title="ファンとアイドルの人数"><i>💗</i><b id="hFans">0</b><small id="hIdols"></small></div>
   </div>
@@ -80,7 +80,7 @@
 <!-- 選んでいるものの名前と、いまの様子（パソコン） -->
 <div id="selbar"></div>
 <!-- 拡大・縮小 -->
-<div id="zoomBtns"><button data-zoom="-1" aria-label="縮小">−</button><button data-zoom="1" aria-label="拡大">＋</button></div>
+<div id="zoomBtns"><button data-zoom="-1" aria-label="縮小">−</button><button data-zoom="1" aria-label="拡大">＋</button><button class="gohq" data-act="goHQ" aria-label="本社へ" title="本社へ（マップを本社に合わせる）">🏢<small>本社</small></button></div>
 
 <!-- ターン終了（やることが残っているときは、その内容に変わる） -->
 <div id="endWrap">
@@ -90,6 +90,6 @@
 
 <div id="legend" hidden></div>
 <div id="modal"><div class="box" id="modalBox"></div></div>
-<div id="toast"></div>
+<div id="toast"></div>
 </body>
 </html>
